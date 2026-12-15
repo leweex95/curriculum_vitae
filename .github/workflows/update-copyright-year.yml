@@ -1,0 +1,55 @@
+name: Update copyright year
+
+on:
+  schedule:
+    - cron: '5 0 1 1 *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-copyright-year:
+    if: github.ref == 'refs/heads/master'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Update footer copyright year
+        run: |
+          python - <<'PY'
+          from datetime import datetime, timezone
+          from pathlib import Path
+          import re
+
+          path = Path("index.html")
+          content = path.read_bytes().decode("utf-8")
+          pattern = re.compile(
+              r"(&copy;\s*)\d{4}(?=\s+Levente Csibi\. All rights reserved\.)"
+          )
+          updated, replacements = pattern.subn(
+              lambda match: f"{match.group(1)}{datetime.now(timezone.utc).year}",
+              content,
+          )
+
+          if replacements != 1:
+              raise SystemExit(
+                  f"Expected exactly one footer copyright year, found {replacements}."
+              )
+
+          path.write_bytes(updated.encode("utf-8"))
+          PY
+
+      - name: Commit and push year update
+        run: |
+          if git diff --quiet -- index.html; then
+            echo "Copyright year is already current."
+            exit 0
+          fi
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- index.html
+          git commit -m "chore: update copyright year"
+          git push origin HEAD:master
