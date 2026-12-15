@@ -2,7 +2,7 @@
 
 # Levente Csibi - Curriculum Vitae
 
-A modern and interactive curriculum vitae website showcasing expertise in AI/ML development and technical product ownership.
+A modern and interactive curriculum vitae website showcasing technical product management, AI/ML expertise, and product strategy.
 
 You can access the live version of my curriculum vitae site at: [https://leweex95.github.io/curriculum_vitae/](https://leweex95.github.io/curriculum_vitae/).
 

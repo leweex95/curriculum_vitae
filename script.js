@@ -48,11 +48,11 @@ AOS.init({
 // Initialize Typed.js
 var typed = new Typed('#typed-text', {
     strings: [
-        'Specializing in Generative AI, LLMs, and end-to-end AI product development.',
+        'Technical Product Manager focused on AI/ML, Generative AI, and LLM products.',
         '5+ years of hands-on AI/ML development experience.',
-        'Skilled at turning AI innovations into business value.',
-        'Leading cross-functional teams in innovative AI projects.',
-        'Looking for remote roles in innovative AI environments.'
+        'Turning AI capabilities into products with measurable business value.',
+        'Leading cross-functional teams from product strategy through delivery.',
+        'Combining product leadership with deep AI/ML and MLOps experience.'
     ],
     typeSpeed: 50,
     backSpeed: 30,
